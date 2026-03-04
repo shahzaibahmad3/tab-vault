@@ -1,0 +1,333 @@
+/* ── Dashboard: full-page overrides ──────────────────── */
+/* Loaded AFTER popup.css to override the popup-specific sizing */
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* ── Layout ──────────────────────────────────────────── */
+.dash-layout {
+  display: flex;
+  height: 100vh;
+}
+
+/* ── Sidebar ─────────────────────────────────────────── */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+.sidebar-header h1 {
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+}
+
+/* ── Sidebar Nav ─────────────────────────────────────── */
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: none;
+  background: none;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+  text-align: left;
+  width: 100%;
+}
+.nav-item:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.nav-item.active {
+  background: var(--primary-bg);
+  color: var(--primary);
+  font-weight: 600;
+}
+.nav-item svg {
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  padding: 12px 20px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+.sidebar-footer .theme-picker {
+  justify-content: center;
+}
+
+/* ── Main Content ────────────────────────────────────── */
+.dash-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 36px;
+  min-width: 0;
+}
+
+.dash-main::-webkit-scrollbar { width: 8px; }
+.dash-main::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ── Content Header ──────────────────────────────────── */
+.content-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.content-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── Search bar wider ────────────────────────────────── */
+.dash-main .search-bar {
+  max-width: 600px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+.dash-main .search-bar input {
+  font-size: 14px;
+}
+
+/* ── Open tabs: wider rows, always-visible actions ──── */
+.dash-main .tab-row {
+  padding: 10px 14px;
+  gap: 12px;
+}
+.dash-main .tab-title {
+  font-size: 13.5px;
+  white-space: normal;
+}
+.dash-main .tab-url {
+  font-size: 11.5px;
+}
+.dash-main .tab-actions {
+  opacity: 1;
+}
+.dash-main .tab-favicon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ── Window group header ─────────────────────────────── */
+.dash-main .window-header {
+  font-size: 12px;
+  padding: 8px 4px 8px;
+  margin-top: 8px;
+}
+
+/* ── Sessions grid ───────────────────────────────────── */
+.sessions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+.sessions-grid .empty-state {
+  grid-column: 1 / -1;
+}
+
+.dash-main .session-card {
+  height: fit-content;
+}
+.dash-main .session-name {
+  font-size: 14px;
+}
+.dash-main .session-meta {
+  font-size: 12px;
+}
+.dash-main .session-tabs {
+  max-height: 300px;
+}
+.dash-main .session-tab-row {
+  font-size: 13px;
+  padding: 6px 8px;
+}
+.dash-main .session-tab-row img {
+  width: 16px;
+  height: 16px;
+}
+.dash-main .session-actions {
+  gap: 4px;
+}
+
+/* ── Save form wider ─────────────────────────────────── */
+.dash-main .save-form {
+  max-width: 600px;
+  padding: 16px 20px;
+}
+.dash-main .save-form input[type="text"] {
+  font-size: 14px;
+  padding: 10px 12px;
+}
+
+/* ── Bookmarks grid ──────────────────────────────────── */
+.bookmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 10px;
+}
+.bookmarks-grid .empty-state {
+  grid-column: 1 / -1;
+}
+
+.dash-main .bookmark-row {
+  padding: 10px 14px;
+}
+.dash-main .bookmark-title {
+  font-size: 13.5px;
+  white-space: normal;
+}
+.dash-main .bookmark-url {
+  font-size: 12px;
+}
+.dash-main .bookmark-actions {
+  opacity: 1;
+}
+.dash-main .bookmark-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+}
+
+/* ── Add bookmark form wider ─────────────────────────── */
+.dash-main .add-bookmark-form {
+  max-width: 600px;
+  margin-top: 16px;
+}
+.dash-main .add-bookmark-form input {
+  font-size: 13px;
+  padding: 8px 10px;
+}
+
+/* ── Tag filters ─────────────────────────────────────── */
+.dash-main .tag-chip {
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+/* ── Settings card ───────────────────────────────────── */
+.settings-card {
+  max-width: 560px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+.settings-card h3 {
+  font-size: 14px;
+  margin: 18px 0 10px;
+  color: var(--text-secondary);
+}
+.settings-card h3:first-child { margin-top: 0; }
+
+.settings-card .setting-row {
+  padding: 10px 0;
+  font-size: 13.5px;
+}
+
+.settings-card .data-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.settings-card .data-actions .btn-secondary,
+.settings-card .data-actions .btn-danger {
+  width: auto;
+}
+
+/* ── Bulk actions ────────────────────────────────────── */
+.content-header .bulk-actions {
+  margin-bottom: 0;
+}
+
+/* ── Confirm dialog centered in viewport ─────────────── */
+.confirm-box {
+  width: 380px;
+  padding: 24px;
+}
+.confirm-box p {
+  font-size: 14px;
+}
+
+/* ── Toast ───────────────────────────────────────────── */
+.toast {
+  font-size: 14px;
+  padding: 10px 22px;
+}
+
+/* ── Hide popup-specific nav tabs ────────────────────── */
+.tabs {
+  display: none !important;
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 56px;
+    padding: 12px 0;
+  }
+  .sidebar-header h1 {
+    font-size: 0;
+    gap: 0;
+  }
+  .sidebar-header .tab-count { display: none; }
+  .sidebar-header {
+    justify-content: center;
+    padding: 0 8px 12px;
+  }
+  .nav-item {
+    justify-content: center;
+    padding: 10px;
+    font-size: 0;
+    gap: 0;
+  }
+  .nav-item svg {
+    font-size: initial;
+  }
+  .sidebar-footer { padding: 8px 4px 0; }
+  .sidebar-footer .theme-dot span {
+    width: 14px;
+    height: 14px;
+  }
+  .dash-main {
+    padding: 20px;
+  }
+  .sessions-grid,
+  .bookmarks-grid {
+    grid-template-columns: 1fr;
+  }
+}

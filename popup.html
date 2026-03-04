@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Vault</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>
+      <!-- Default vault (light & dark) -->
+      <svg class="logo logo-default" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2"/>
+        <path d="M2 7h7M9 3v4"/>
+        <path d="M22 15l-5 5-5-5"/>
+      </svg>
+      <!-- Anchor (ocean) -->
+      <svg class="logo logo-ocean" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="5" r="3"/><line x1="12" y1="22" x2="12" y2="8"/>
+        <path d="M5 12H2a10 10 0 0020 0h-3"/>
+      </svg>
+      <!-- Heart (rose) -->
+      <svg class="logo logo-rose" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+      </svg>
+      <!-- Diamond (violet) -->
+      <svg class="logo logo-violet" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 22 8.5 12 22 2 8.5"/>
+        <line x1="2" y1="8.5" x2="22" y2="8.5"/>
+        <line x1="12" y1="2" x2="8" y2="8.5"/>
+        <line x1="12" y1="2" x2="16" y2="8.5"/>
+      </svg>
+      Tab Vault
+      <span id="tabCount" class="tab-count">0</span>
+    </h1>
+    <div class="header-actions">
+      <button id="openDashboard" class="btn-icon" title="Open full view">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h6v6M14 10l6.1-6.1M9 21H3v-6M10 14l-6.1 6.1"/>
+        </svg>
+      </button>
+      <div class="theme-picker" id="themePicker">
+        <button class="theme-dot" data-theme="light" title="Light"><span style="background:#ffffff;border:1px solid #e5e7eb"></span></button>
+        <button class="theme-dot" data-theme="dark" title="Dark"><span style="background:#0f172a"></span></button>
+        <button class="theme-dot" data-theme="ocean" title="Ocean"><span style="background:#38bdf8"></span></button>
+        <button class="theme-dot" data-theme="rose" title="Rose"><span style="background:#fb7185"></span></button>
+        <button class="theme-dot" data-theme="violet" title="Violet"><span style="background:#a78bfa"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="open">Open Tabs</button>
+    <button class="tab" data-tab="sessions">Sessions</button>
+    <button class="tab" data-tab="bookmarks">Bookmarks</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </nav>
+
+  <!-- Open Tabs -->
+  <section id="tab-open" class="tab-content active">
+    <div class="search-bar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" id="searchTabs" placeholder="Search open tabs...">
+    </div>
+    <div class="bulk-actions">
+      <button id="saveAllSession" class="btn-secondary btn-sm">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/><polyline points="7,3 7,8 15,8"/></svg>
+        Save as Session
+      </button>
+      <button id="closeDuplicates" class="btn-secondary btn-sm">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="13" height="13" rx="2"/><path d="M5 8H4a2 2 0 00-2 2v9a2 2 0 002 2h9a2 2 0 002-2v-1"/></svg>
+        Close Duplicates
+      </button>
+    </div>
+    <div id="openTabsList" class="tab-list">
+      <p class="empty-state">Loading tabs...</p>
+    </div>
+  </section>
+
+  <!-- Sessions -->
+  <section id="tab-sessions" class="tab-content">
+    <div class="section-actions">
+      <button id="saveSessionBtn" class="btn-primary btn-sm btn-full">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Save Current Tabs as Session
+      </button>
+    </div>
+
+    <div id="saveSessionForm" class="save-form" hidden>
+      <input type="text" id="sessionName" placeholder="Session name (e.g. Work - Cars24)">
+      <div class="save-form-options">
+        <label class="checkbox-label">
+          <input type="checkbox" id="closeOnSaveCheck">
+          <span>Close tabs after saving</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="currentWindowOnly">
+          <span>Current window only</span>
+        </label>
+      </div>
+      <div class="save-form-actions">
+        <button id="confirmSaveSession" class="btn-primary btn-sm">Save</button>
+        <button id="cancelSaveSession" class="btn-secondary btn-sm">Cancel</button>
+      </div>
+    </div>
+
+    <div id="sessionsList" class="sessions-list">
+      <p class="empty-state">No saved sessions yet.</p>
+    </div>
+  </section>
+
+  <!-- Bookmarks -->
+  <section id="tab-bookmarks" class="tab-content">
+    <div class="search-bar">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" id="searchBookmarks" placeholder="Search bookmarks...">
+    </div>
+    <div id="tagFilters" class="tag-filters"></div>
+    <div id="bookmarksList" class="bookmarks-list">
+      <p class="empty-state">No bookmarks yet. Star a tab to save it.</p>
+    </div>
+    <div class="add-bookmark-form">
+      <input type="text" id="newBookmarkUrl" placeholder="URL">
+      <input type="text" id="newBookmarkTags" placeholder="Tags (comma-separated)">
+      <button id="addBookmarkBtn" class="btn-primary btn-sm">Add</button>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="tab-settings" class="tab-content">
+    <h3>Defaults</h3>
+    <label class="setting-row">
+      <span>Close tabs after saving session</span>
+      <input type="checkbox" id="defaultCloseOnSave">
+    </label>
+
+    <h3>Data</h3>
+    <div class="data-actions">
+      <button id="exportDataBtn" class="btn-secondary btn-full">Export All Data (JSON)</button>
+      <label class="btn-secondary btn-full import-label">
+        Import Data (JSON)
+        <input type="file" id="importDataInput" accept=".json" hidden>
+      </label>
+      <button id="clearDataBtn" class="btn-danger btn-full">Clear All Data</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
